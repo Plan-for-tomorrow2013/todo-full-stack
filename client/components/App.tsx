@@ -1,4 +1,5 @@
 import AddTodo from './AddTodo.tsx'
+import { getTodo } from '../apis/todo.ts'
 
 function App() {
   return (
@@ -20,7 +21,10 @@ function App() {
                 <label>Taste JavaScript</label>
                 <button className="destroy"></button>
               </div>
-              <input className="edit" defaultValue="Create a TodoMVC template" />
+              <input
+                className="edit"
+                defaultValue="Create a TodoMVC template"
+              />
             </li>
             <li>
               <div className="view">
@@ -34,11 +38,21 @@ function App() {
         </section>
 
         <footer className="footer">
-          <span className="todo-count"><strong>0</strong> item left</span>
+          <span className="todo-count">
+            <strong>0</strong> item left
+          </span>
           <ul className="filters">
-            <li><a className="selected" href="#/">All</a></li>
-            <li><a href="#/active">Active</a></li>
-            <li><a href="#/completed">Completed</a></li>
+            <li>
+              <a className="selected" href="#/">
+                All
+              </a>
+            </li>
+            <li>
+              <a href="#/active">Active</a>
+            </li>
+            <li>
+              <a href="#/completed">Completed</a>
+            </li>
           </ul>
           <button className="clear-completed">Clear completed</button>
         </footer>
@@ -46,8 +60,12 @@ function App() {
 
       <footer className="info">
         <p>Double-click to edit a todo</p>
-        <p>Created by <a href="http://todomvc.com">you</a></p>
-        <p>Part of <a href="http://todomvc.com">TodoMVC</a></p>
+        <p>
+          Created by <a href="http://todomvc.com">you</a>
+        </p>
+        <p>
+          Part of <a href="http://todomvc.com">TodoMVC</a>
+        </p>
       </footer>
     </>
   )
