@@ -1,7 +1,45 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import AddTodo from './AddTodo.tsx'
-import { getTodo } from '../apis/todo.ts'
+import TodoItem from './TodoItem.tsx'
+import { getTodo, deleteTodo } from '../apis/todo.ts'
 
 function App() {
+  const [filter, setFilter] = useState('all')
+  const queryClient = useQueryClient()
+
+  const {
+    data: todo,
+    isPending,
+    error,
+  } = useQuery({ queryKey: ['todo'], queryFn: () => getTodo() })
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => deleteTodo(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['todo'] })
+    },
+  })
+
+  if (isPending || !todo) {
+    return <p>Loading...</p>
+  }
+
+  if (error) {
+    return <p>Error Loading toDo</p>
+  }
+
+  const handleClearCompleted = () => {
+    const completedTodos = todo.filter((t) => t.completed)
+    completedTodos.forEach((t) => deleteMutation.mutate(t.id))
+  }
+
+  const filteredTodos = todo.filter((item) => {
+    if (filter === 'active') return !item.completed
+    if (filter === 'completed') return item.completed
+    return true
+  })
+
   return (
     <>
       <section className="todoapp">
@@ -14,49 +52,51 @@ function App() {
           <input id="toggle-all" className="toggle-all" type="checkbox" />
           <label htmlFor="toggle-all">Mark all as complete</label>
           <ul className="todo-list">
-            {/* These are placeholders to show the structure */}
-            <li className="completed">
-              <div className="view">
-                <input className="toggle" type="checkbox" defaultChecked />
-                <label>Taste JavaScript</label>
-                <button className="destroy"></button>
-              </div>
-              <input
-                className="edit"
-                defaultValue="Create a TodoMVC template"
-              />
-            </li>
-            <li>
-              <div className="view">
-                <input className="toggle" type="checkbox" />
-                <label>Buy a unicorn</label>
-                <button className="destroy"></button>
-              </div>
-              <input className="edit" defaultValue="Rule the web" />
-            </li>
+            {filteredTodos.map((item) => (
+              <TodoItem key={item.id} todo={item} />
+            ))}
           </ul>
         </section>
 
         <footer className="footer">
           <span className="todo-count">
-            <strong>0</strong> item left
+            <strong>{todo.filter((t) => !t.completed).length}</strong> items left
           </span>
           <ul className="filters">
             <li>
-              <a className="selected" href="#/">
+              <a
+                className={filter === 'all' ? 'selected' : ''}
+                href="#/"
+                onClick={() => setFilter('all')}
+              >
                 All
               </a>
             </li>
             <li>
-              <a href="#/active">Active</a>
+              <a
+                className={filter === 'active' ? 'selected' : ''}
+                href="#/active"
+                onClick={() => setFilter('active')}
+              >
+                Active
+              </a>
             </li>
             <li>
-              <a href="#/completed">Completed</a>
+              <a
+                className={filter === 'completed' ? 'selected' : ''}
+                href="#/completed"
+                onClick={() => setFilter('completed')}
+              >
+                Completed
+              </a>
             </li>
           </ul>
-          <button className="clear-completed">Clear completed</button>
+          <button className="clear-completed" onClick={handleClearCompleted}>
+            Clear completed
+          </button>
         </footer>
       </section>
+
 
       <footer className="info">
         <p>Double-click to edit a todo</p>

@@ -38,8 +38,8 @@ router.post('/', async (req, res) => {
   }
 })
 
-// PUT /api/v1/todos
-router.put('/:id', async (req, res) => {
+// PATCH /api/v1/todos
+router.patch('/:id', async (req, res) => {
   const { todo } = req.body as { todo: TodoData }
 
   const id = Number(req.params.id)
