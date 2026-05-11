@@ -1,5 +1,6 @@
 import * as Path from 'node:path'
 import * as URL from 'node:url'
+import 'dotenv/config'
 
 const __filename = URL.fileURLToPath(import.meta.url)
 const __dirname = Path.dirname(__filename)
