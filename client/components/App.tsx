@@ -49,7 +49,12 @@ function App() {
         </header>
 
         <section className="main">
-          <input id="toggle-all" className="toggle-all" type="checkbox" />
+          <input
+            id="toggle-all"
+            className="toggle-all"
+            type="checkbox"
+            aria-label="Mark all as complete"
+          />
           <label htmlFor="toggle-all">Mark all as complete</label>
           <ul className="todo-list">
             {filteredTodos.map((item) => (

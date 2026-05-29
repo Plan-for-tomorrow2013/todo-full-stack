@@ -74,9 +74,14 @@ function TodoItem({ todo }: Props) {
           type="checkbox"
           checked={todo.completed}
           onChange={handleToggle}
+          aria-label={`Mark "${todo.task_details}" as ${todo.completed ? 'incomplete' : 'complete'}`}
         />
         <label onDoubleClick={handleDoubleClick}>{todo.task_details}</label>
-        <button className="destroy" onClick={handleDelete}></button>
+        <button
+          className="destroy"
+          onClick={handleDelete}
+          aria-label={`Delete "${todo.task_details}"`}
+        ></button>
       </div>
       {isEditing && (
         <input
@@ -85,6 +90,7 @@ function TodoItem({ todo }: Props) {
           onChange={(e) => setEditText(e.target.value)}
           onKeyDown={handleEditSubmit}
           onBlur={() => setIsEditing(false)}
+          aria-label="Edit todo"
         />
       )}
     </li>

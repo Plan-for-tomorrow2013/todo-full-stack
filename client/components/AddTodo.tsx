@@ -10,7 +10,7 @@ function AddTodo() {
     mutationFn: addTodo,
     onSuccess: () => {
       // Invalidate and refetch queries
-      queryClient.invalidateQueries({ queryKey: ['todos'] })
+      queryClient.invalidateQueries({ queryKey: ['todo'] })
       setTask('')
     },
   })
@@ -29,6 +29,7 @@ function AddTodo() {
     <input
       className="new-todo"
       placeholder="What needs to be done?"
+      aria-label="What needs to be done?"
       autoFocus={true}
       value={task}
       onChange={(e) => setTask(e.target.value)}
