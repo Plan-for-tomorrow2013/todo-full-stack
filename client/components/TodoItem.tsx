@@ -70,13 +70,16 @@ function TodoItem({ todo }: Props) {
     >
       <div className="view">
         <input
+          id={`todo-${todo.id}`}
           className="toggle"
           type="checkbox"
           checked={todo.completed}
           onChange={handleToggle}
           aria-label={`Mark "${todo.task_details}" as ${todo.completed ? 'incomplete' : 'complete'}`}
         />
-        <label onDoubleClick={handleDoubleClick}>{todo.task_details}</label>
+        <label htmlFor={`todo-${todo.id}`} onDoubleClick={handleDoubleClick}>
+          {todo.task_details}
+        </label>
         <button
           className="destroy"
           onClick={handleDelete}

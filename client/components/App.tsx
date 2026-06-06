@@ -65,7 +65,8 @@ function App() {
 
         <footer className="footer">
           <span className="todo-count">
-            <strong>{todo.filter((t) => !t.completed).length}</strong> items left
+            <strong>{todo.filter((t) => !t.completed).length}</strong> items
+            left
           </span>
           <ul className="filters">
             <li>
@@ -102,14 +103,10 @@ function App() {
         </footer>
       </section>
 
-
       <footer className="info">
         <p>Double-click to edit a todo</p>
         <p>
-          Created by <a href="http://todomvc.com">you</a>
-        </p>
-        <p>
-          Part of <a href="http://todomvc.com">TodoMVC</a>
+          Created by you as part of <a href="http://todomvc.com">TodoMVC</a>
         </p>
       </footer>
     </>
