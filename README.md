@@ -1,86 +1,24 @@
-# TODO App
+# Todo Full Stack App
 
-For this challenge, we will build a todo app (which is a common way to practice a new technology), using the full stack! From the database to the server, the API client, React and React Query, this app will ask you to use everything you've learned.
+A full-stack todo application built as part of my studies at Dev Academy Aotearoa. This project demonstrates end-to-end development from database to deployed frontend.
 
-## Setup
+## What I built
 
-### 0. Cloning and installation
+**Back end (Server-side)**
+- Designed a database to store tasks including details, priority, and completed status
+- Built migrations and seed data
+- Built a REST API with full CRUD operations (list, add, update, delete)
+- Tested API endpoints with Postman
 
-- [ ] Clone this repo, navigate to it, install packages, and start the server with `npm run dev`
-  <details style="padding-left: 2em">
-    <summary>Tip</summary>
+**Front end (Client-side)**
+- Built React components from a design template
+- Built an API client to connect frontend to backend
+- Used `useQuery` to fetch task data from the API
+- Used `useMutation` to create, update and delete tasks
+- Completed stretch goal: accessibility audit using the WAVE browser extension
 
-  You may also want to start a new branch
+## Stack
+TypeScript · React · Node.js · SCSS · SQLite · Vite
 
-  ```sh
-  cd todo-full-stack
-  npm i
-  git checkout -b <branchname>
-  npm run dev
-  ```
-
-  </details>
-
-- [ ] See the designs [here](http://localhost:5173/designs/index.html)
-
-<details>
-  <summary>More about using <code>npm</code> vs <code>npx</code></summary>
-
-- When running knex, run `npm run knex <command>`, e.g. `npm run knex migrate:latest` rather than using `npx`
-</details>
-
----
-
-## Requirements
-
-Here's a list of steps in case they are useful. You can build in any order you like though ;)
-
-## Back end (Server-side)
-
-### 1. Building the database
-
-- [ ] Design a database to store a list of tasks, e.g. task details, priority, completed yes/no
-- [ ] Build the migrations and seed data
-
-### 2. Building the API
-
-- [ ] Build an API (back end route) to get the information from your database (list, add, update and delete)
-- [ ] Test your API with Postman
-
-## Front end (Client-side)
-
-### 3. Setting the stage
-
-- [ ] Build a React component with static html
-- [ ] Follow the [design](./public/designs/index.html) template for classNames and html element layout
-
-### 4. Building the API client
-
-- [ ] Build API client in the front end
-
-### 5. Querying Data 
-
-- [ ] Write a query with the `useQuery` hook to fetch the task data from the API
-- [ ] Mutate data with the `useMutation` hook to create, update, and delete task data via the API 
-
----
-
-## Stretch
-
-<details>
-  <summary>More about stretch challenges</summary>
-
-- Forms can be tough to build accessibly. First ensure all parts of your form can be reached and used with keyboard-only navigation. Then test your form page with the WAVE browser extension, and fix any accessibility issues it detects
-
-</details>
-
----
-
-## Submitting this Challenge for Marking
-
-This challenge can be used for the following trello assessments:
- 
-- **WD03 - Forms**
-- **WD04 - Fullstack** (**Note** - you will need to deploy this challenge to Render to pass this trello assessment.)
-
-[Provide feedback on this repo](https://docs.google.com/forms/d/e/1FAIpQLSfw4FGdWkLwMLlUaNQ8FtP2CTJdGDUv6Xoxrh19zIrJSkvT4Q/viewform?usp=pp_url&entry.1958421517=todo-full-stack)
+## Status
+✅ Completed and deployed — passed Dev Academy assessment
